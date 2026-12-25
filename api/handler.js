@@ -1170,7 +1170,7 @@ function getPool() {
       pool = new Pool({
         connectionString: url,
         ssl: shouldUseSsl(url) ? { rejectUnauthorized: false } : void 0,
-        max: Number(process.env.DATABASE_POOL_MAX) || 10,
+        max: process.env.VERCEL ? 1 : Number(process.env.DATABASE_POOL_MAX) || 10,
         idleTimeoutMillis: 3e4,
         connectionTimeoutMillis: 1e4
       });

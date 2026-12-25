@@ -333,7 +333,9 @@ export function getPool(): pg.Pool {
       pool = new Pool({
         connectionString: url,
         ssl: shouldUseSsl(url) ? { rejectUnauthorized: false } : undefined,
-        max: Number(process.env.DATABASE_POOL_MAX) || 10,
+        max: process.env.VERCEL
+          ? 1
+          : Number(process.env.DATABASE_POOL_MAX) || 10,
         idleTimeoutMillis: 30_000,
         connectionTimeoutMillis: 10_000,
       });
